@@ -1,0 +1,572 @@
+/* Department Academic Staff page — shared by all four department micro-sites (DMS / DTS / DPA / ELT).
+   Loads after base.css, academic.css (filters, controls, chips, CTA band), research.css (banner stat panel)
+   and dept-academic.css (department switcher, sub-nav, sticky count-badge tabs, badge rows).
+   Brand kit: staff profile cards §5 (rounded-square photo, name 18px bold, designation 14px, hover elevation
+   + image border highlight), cards 12px + soft shadow §5–6, spacing §7, breakpoints §8, filters §17,
+   disabled buttons §4 (#D9D9D9 / #888 / 60%). */
+
+/* ---------- Banner ---------- */
+.staff-banner .banner-panel li {
+  min-width: 112px;
+  justify-content: flex-start;
+}
+
+/* ---------- Filter toolbar ---------- */
+.staff-toolbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.staff-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+}
+.staff-filter > label.lead {
+  font-size: 14px;
+  font-weight: 600;
+}
+.staff-filter .grow {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.staff-filter select.control {
+  min-width: 0;
+  width: 180px;
+}
+.staff-filter #f-spec {
+  width: 220px;
+}
+.staff-count {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.staff-count strong {
+  color: var(--ink);
+}
+.view-toggle {
+  display: flex;
+  gap: 8px;
+}
+.view-toggle .icon-button {
+  color: var(--purple);
+}
+.view-toggle .icon-button:hover {
+  background: #f3eaf9;
+}
+.view-toggle [aria-pressed="true"] {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.view-toggle [aria-pressed="true"]:hover {
+  background: var(--purple);
+}
+
+/* ---------- Directory ---------- */
+.staff-section {
+  padding-top: 48px;
+}
+.staff-group[hidden] {
+  display: none !important;
+}
+.staff-group + .staff-group {
+  margin-top: 56px;
+}
+.staff-group-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 24px;
+}
+.staff-group-head h2 {
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.member-count {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.staff-photo {
+  display: grid;
+  place-items: center;
+  background: var(--lavender);
+  color: var(--purple);
+  transition: box-shadow 0.3s;
+}
+.staff-photo .icon {
+  width: 40px;
+  height: 40px;
+  opacity: 0.7;
+}
+.staff-role {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #45414a;
+}
+.card.is-pending {
+  border-style: dashed;
+  border-color: var(--secondary);
+}
+.card.is-pending h3 {
+  color: var(--muted);
+}
+.staff-row:hover,
+.staff-tile:hover,
+.staff-compact:hover,
+.hod-card:hover {
+  box-shadow: 0 8px 24px #2410351a;
+  transform: translateY(-2px);
+}
+.staff-row:hover .staff-photo,
+.staff-tile:hover .staff-photo,
+.hod-card:hover .hod-photo {
+  box-shadow: inset 0 0 0 2px var(--purple);
+}
+
+/* Head of Department — featured card */
+.hod-card {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  margin-bottom: 56px;
+}
+.hod-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 300px;
+  background: var(--lavender);
+  color: var(--purple);
+  font-size: 14px;
+  transition: box-shadow 0.3s;
+}
+.hod-photo .icon {
+  width: 72px;
+  height: 72px;
+  opacity: 0.7;
+}
+.hod-body {
+  padding: var(--card-space);
+}
+.hod-badge {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.hod-body h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hod-title {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #45414a;
+}
+.hod-spec {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hod-quals,
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hod-quals {
+  gap: 4px 12px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.hod-quals li + li::before {
+  content: "\00b7";
+  margin-right: 12px;
+  color: var(--muted);
+}
+.contact-chips {
+  gap: 8px;
+}
+.contact-chips a,
+.contact-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--ink);
+}
+.contact-chips a {
+  color: var(--purple);
+}
+.contact-chips a:hover {
+  border-color: var(--purple);
+  background: #f3eaf9;
+}
+.contact-chips .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--purple);
+}
+.hod-actions {
+  margin-top: var(--btn-top, 24px);
+}
+
+/* Professors & Senior Lecturers — list mode */
+.staff-list {
+  display: grid;
+  gap: 16px;
+}
+.staff-row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) 176px;
+}
+.staff-row .staff-photo {
+  min-height: 168px;
+}
+.staff-row-body {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.staff-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.staff-row-title h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.staff-quals {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.staff-research {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.staff-research span {
+  margin-right: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.staff-row-actions {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  background: #ffffff80;
+}
+.staff-row-actions .btn,
+.staff-tile-actions .btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.pub-count {
+  font-size: 13px;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* Lecturers / temporary — grid mode */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.staff-tile {
+  display: flex;
+  flex-direction: column;
+}
+.staff-tile .staff-photo {
+  aspect-ratio: 4 / 3;
+}
+.staff-tile-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+.staff-tile h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.staff-tile .staff-role {
+  margin-top: 4px;
+}
+.staff-spec {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.staff-tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* Non-academic — compact cards */
+.compact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.staff-compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+}
+.avatar-initials {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: var(--purple);
+}
+.staff-compact h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.staff-mail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.staff-mail .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Grid view toggle: senior lecturers become tiles too */
+.view-grid .staff-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.view-grid .staff-row {
+  grid-template-columns: 1fr;
+}
+.view-grid .staff-row .staff-photo {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+.view-grid .staff-row-body {
+  text-align: center;
+}
+.view-grid .staff-row-title {
+  justify-content: center;
+}
+.view-grid .staff-row-actions {
+  border-left: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Join our team ---------- */
+.join-section {
+  padding-top: 0;
+}
+.join-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: var(--card-space);
+  background: var(--pale);
+}
+.join-card h2 {
+  font-family: Inter, sans-serif;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.join-card p {
+  margin-top: 8px;
+  max-width: 760px;
+  font-size: 15px;
+}
+.join-card .actions {
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .staff-grid,
+  .compact-grid,
+  .view-grid .staff-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hod-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1023px) {
+  .staff-count {
+    flex: 1;
+  }
+  .staff-grid,
+  .compact-grid,
+  .view-grid .staff-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .staff-row {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+  .staff-row-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+  }
+  .staff-row-actions .btn {
+    flex: 1 1 120px;
+  }
+  .pub-count {
+    width: 100%;
+    text-align: left;
+  }
+  .join-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hod-quals {
+    display: grid;
+    gap: 4px;
+  }
+  .hod-quals li + li::before {
+    content: none;
+  }
+}
+@media (max-width: 767px) {
+  .staff-filter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .staff-filter > label.lead {
+    grid-column: 1 / -1;
+  }
+  .staff-filter select.control,
+  .staff-filter .grow,
+  .staff-filter .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .staff-section {
+    padding-top: 32px;
+  }
+  .staff-group + .staff-group {
+    margin-top: 40px;
+  }
+  .hod-card {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+  .hod-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .hod-body h3 {
+    font-size: 22px;
+  }
+  .hod-actions .btn,
+  .join-card .actions,
+  .join-card .actions .btn {
+    width: 100%;
+  }
+  .staff-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .staff-row .staff-photo {
+    min-height: 0;
+  }
+  .staff-row-body {
+    padding: 16px;
+  }
+  .staff-row-actions {
+    padding: 16px;
+  }
+  .staff-row-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .staff-grid,
+  .compact-grid,
+  .view-grid .staff-list {
+    grid-template-columns: 1fr;
+  }
+  .view-grid .staff-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .staff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media print {
+  .staff-toolbar,
+  .programme-tabs,
+  .view-toggle {
+    display: none !important;
+  }
+  .staff-group[hidden] {
+    display: block !important;
+  }
+}
