@@ -1,0 +1,394 @@
+/* Department Student Life page — shared by all four department micro-sites (DMS / DTS / DPA / ELT).
+   Loads after base.css, academic.css, research.css, dept-academic.css (switcher, sub-nav, check lists)
+   and dept-research.css (banner with right-hand image, stats band, band-pale).
+   Brand kit: cards 12px + soft shadow §5–6, icon tiles (line icons, single colour) §10, gallery 4:3 with zoom
+   overlay + dark gradient §5, spacing 80/60/40 · 32/24/20 · 24/20/16 §7, breakpoints §8. */
+
+.card-eyebrow {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Stats band: 4 figures ---------- */
+.life-stats dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1199px) {
+  .life-stats dl > div:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+  .life-stats dl > div:nth-child(-n + 3) {
+    border-bottom: 0;
+  }
+  .life-stats dl > div:last-child {
+    border-right: 0;
+  }
+}
+
+/* ---------- Overview ---------- */
+#overview .section-heading {
+  margin-bottom: 0;
+}
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 32px;
+}
+.overview-text p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.overview-text p + p {
+  margin-top: 16px;
+}
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+}
+.pillar:hover {
+  box-shadow: 0 8px 24px #2410351a;
+  border-color: var(--secondary);
+}
+.pillar .icon-tile {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+.pillar h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pillar p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #45414a;
+}
+
+/* ---------- Clubs ---------- */
+#clubs .section-heading,
+#events .section-heading,
+#achievements .section-heading,
+#gallery .section-heading {
+  margin-bottom: 0;
+}
+#clubs .section-intro {
+  margin-bottom: 0;
+}
+.club-grid,
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+  margin-top: 40px;
+}
+.club-card-d {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.club-card-d:hover,
+.achievement-card:hover {
+  box-shadow: 0 8px 24px #2410351a;
+  transform: translateY(-2px);
+}
+.club-head-d {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px var(--card-space);
+  border-bottom: 1px solid var(--border);
+}
+.club-logo-d {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+  font-family: "Open Sans", Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.club-head-d h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+.club-type-d {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.club-body-d {
+  flex: 1;
+  padding: var(--card-space);
+}
+.club-body-d > p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.check-list.compact {
+  margin-top: 16px;
+}
+.check-list.compact li {
+  padding-block: 6px;
+  border-bottom: 0;
+  font-size: 14px;
+}
+.check-list.compact li::before {
+  top: 15px;
+}
+.club-foot-d {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px var(--card-space);
+  border-top: 1px solid var(--border);
+  background: var(--pale);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Featured event ---------- */
+.featured-event {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  margin-top: 40px;
+}
+.featured-event:hover {
+  box-shadow: 0 8px 24px #2410351a;
+}
+.featured-event-media {
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--lavender);
+}
+.featured-event-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.featured-event:hover .featured-event-media img {
+  transform: scale(1.025);
+}
+.featured-event-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+}
+.featured-event-body h3 {
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+}
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: #45414a;
+}
+.event-meta li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.event-meta .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--purple);
+}
+.featured-event-body > p:last-child {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ---------- Achievements ---------- */
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.achievement-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--lavender);
+  color: var(--purple);
+}
+.achievement-media .icon {
+  width: 48px;
+  height: 48px;
+}
+.achievement-body {
+  flex: 1;
+  padding: var(--card-space);
+}
+.achievement-body h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.achievement-by {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #45414a;
+}
+.achievement-body > p:last-child {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Gallery: 1 large + 4 standard ---------- */
+.life-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, 220px);
+  gap: 12px;
+  margin-top: 40px;
+}
+.gallery-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--lavender);
+}
+.gallery-tile.featured {
+  grid-row: span 2;
+}
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.gallery-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, #24103580);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.gallery-tile:hover img {
+  transform: scale(1.04);
+}
+.gallery-tile:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .club-grid,
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .featured-event {
+    grid-template-columns: 1fr;
+  }
+  .featured-event-media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .featured-event-body {
+    padding: var(--card-space);
+  }
+  .life-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 180px;
+  }
+  .gallery-tile.featured {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+}
+@media (max-width: 767px) {
+  .life-stats dl > div:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+  .life-stats dl > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .life-stats dl > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .life-stats dl > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .overview-layout {
+    margin-top: 24px;
+  }
+  .pillar-grid,
+  .club-grid,
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+  .club-grid,
+  .achievement-grid,
+  .featured-event,
+  .life-gallery {
+    margin-top: 32px;
+  }
+  .club-head-d {
+    padding: 16px var(--card-space);
+  }
+  .club-logo-d {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+  .club-head-d h3 {
+    font-size: 18px;
+  }
+  .featured-event-body h3 {
+    font-size: 24px;
+  }
+  .life-gallery {
+    gap: 8px;
+    grid-auto-rows: 130px;
+  }
+}
