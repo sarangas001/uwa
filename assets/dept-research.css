@@ -1,0 +1,491 @@
+/* Department Research page — shared by all four department micro-sites (DMS / DTS / DPA / ELT).
+   Loads after base.css, academic.css (filters, controls, pagination, chips, CTA band), research.css
+   (publication cards, glance panel) and dept-academic.css (department switcher + sub-nav).
+   Brand kit: colours §3, buttons §4 (disabled #D9D9D9 / #888 / 60%), cards 12px + soft shadow §5–6,
+   spacing 80/60/40 · 32/24/20 · 24/20/16 §7, breakpoints §8, status badges §15, filters + pagination §17. */
+
+section.band-pale {
+  background: var(--pale);
+}
+
+/* ---------- Banner: copy left, hero image right (wireframe) ---------- */
+.rs-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rs-banner > .container {
+  min-height: 420px;
+  padding-block: 56px;
+}
+.rs-banner .page-banner-copy {
+  max-width: min(640px, 56%);
+}
+.rs-banner .actions {
+  margin-top: var(--btn-top, 24px);
+}
+.rs-banner-media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 36%;
+  background: var(--deep);
+}
+.rs-banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rs-banner-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--purple) 0%, rgb(59 30 84 / 0%) 28%);
+  pointer-events: none;
+}
+
+/* ---------- Quick stats band ---------- */
+.rs-stats {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.rs-stats dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-block: 0;
+}
+.rs-stats dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 120px;
+  padding: 20px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.rs-stats dl > div:last-child {
+  border-right: 0;
+}
+.rs-stats dd {
+  margin: 0;
+  font-family: "Open Sans", Inter, sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--purple);
+}
+.rs-stats dt {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Research areas + sidebar ---------- */
+#areas .section-heading,
+#areas .section-intro {
+  margin-bottom: 0;
+}
+.areas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px;
+  align-items: start;
+  margin-top: 40px;
+}
+.area-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.area-item:first-child {
+  padding-top: 0;
+}
+.area-item:last-child {
+  border-bottom: 0;
+}
+.area-num {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #d4bee480;
+  color: var(--purple);
+  font-family: "Open Sans", Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.area-item h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+.area-item p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.areas-side {
+  display: grid;
+  gap: var(--gap);
+}
+.glance {
+  background: #fff;
+}
+.staff-by-area li {
+  padding-block: 12px;
+}
+.staff-by-area li span {
+  font-size: 14px;
+}
+.staff-by-area em {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.side-note {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.interest-card {
+  padding: var(--card-space);
+  background: #fff;
+}
+.interest-card h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.interest-card > p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.coordinator {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: var(--pale);
+}
+.coordinator span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.coordinator strong {
+  font-size: 15px;
+  color: var(--purple);
+}
+.interest-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: var(--btn-top, 24px);
+}
+
+/* ---------- Publications (extends research.css pub cards) ---------- */
+.pub-by {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #45414a;
+}
+.pub-source {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--muted);
+}
+.pub-meta {
+  margin-top: 8px;
+}
+@media (min-width: 900px) {
+  .pub-actions {
+    width: 140px;
+  }
+}
+.pub-list .empty-state p {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+/* ---------- Research projects ---------- */
+.project-list {
+  display: grid;
+  gap: var(--gap);
+}
+.project-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  padding: var(--card-space);
+}
+.project-main {
+  min-width: 0;
+}
+.project-main h3 {
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.project-meta span + span::before {
+  content: "\00b7";
+  margin-right: 12px;
+}
+.project-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.project-actions {
+  display: grid;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 160px;
+}
+.project-actions .btn {
+  width: 100%;
+}
+.grant {
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--muted);
+}
+.project-card.is-pending,
+.ugr-card.is-pending {
+  border-style: dashed;
+  border-color: var(--secondary);
+}
+.project-card.is-pending:hover,
+.ugr-card.is-pending:hover {
+  transform: none;
+}
+
+/* ---------- Undergraduate research ---------- */
+.ugr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+.ugr-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.ugr-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--lavender);
+  border-radius: 12px 12px 0 0;
+  color: var(--purple);
+}
+.ugr-media .icon {
+  width: 48px;
+  height: 48px;
+}
+.ugr-body {
+  flex: 1;
+  padding: var(--card-space);
+}
+.ugr-body h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ugr-by {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #45414a;
+}
+.ugr-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .rs-stats dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rs-stats dl > div:nth-child(3n) {
+    border-right: 0;
+  }
+  .rs-stats dl > div:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--border);
+  }
+  .areas-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+  }
+}
+@media (max-width: 1023px) {
+  .rs-banner > .container {
+    min-height: 0;
+    padding-block: 40px;
+  }
+  .rs-banner .page-banner-copy {
+    max-width: none;
+  }
+  .rs-banner-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+  }
+  .rs-banner-media::before {
+    background: linear-gradient(180deg, var(--purple) 0%, rgb(59 30 84 / 0%) 30%);
+  }
+  .areas-layout {
+    grid-template-columns: 1fr;
+  }
+  .areas-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .interest-card {
+    grid-column: 1 / -1;
+  }
+  .ugr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 899px) {
+  .project-card {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .project-actions .btn {
+    width: auto;
+    flex: 1 1 140px;
+  }
+  .grant {
+    width: 100%;
+    text-align: left;
+  }
+}
+@media (max-width: 767px) {
+  .rs-banner > .container {
+    padding-block: 32px;
+  }
+  .rs-banner .actions .btn {
+    flex: 1 1 140px;
+  }
+  .rs-banner-media {
+    aspect-ratio: 16 / 9;
+  }
+  .rs-stats .container {
+    padding-inline: 0;
+  }
+  .rs-stats dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rs-stats dl > div {
+    min-height: 96px;
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rs-stats dl > div:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+  .rs-stats dl > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .rs-stats dl > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .rs-stats dd {
+    font-size: 28px;
+  }
+  .rs-stats dt {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .areas-layout {
+    margin-top: 32px;
+  }
+  .area-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .area-num {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  .area-item h3 {
+    font-size: 18px;
+  }
+  .areas-side {
+    grid-template-columns: 1fr;
+  }
+  .side-note {
+    padding-inline: 16px;
+  }
+  .ugr-grid {
+    grid-template-columns: 1fr;
+  }
+  .ugr-body h3,
+  .project-main h3 {
+    font-size: 18px;
+  }
+}
+@media print {
+  .rs-banner-media {
+    display: none;
+  }
+}
